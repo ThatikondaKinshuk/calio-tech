@@ -1,0 +1,254 @@
+/* src/styles/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Design Tokens ─────────────────────────────────── */
+:root {
+  --navy:         #0d1117;
+  --navy-800:     #111827;
+  --navy-700:     #1a2332;
+  --navy-600:     #1e2d40;
+  --fox:          #d4620a;
+  --fox-light:    #e8903a;
+  --fox-dark:     #a03c0a;
+  --teal:         #00d4aa;
+  --teal-dark:    #00a085;
+  --amber:        #f5a623;
+  --cream:        #f5e6d3;
+  --cream-muted:  #ffe0b8;
+  --text-primary: #f0ece8;
+  --text-muted:   rgba(240,236,232,0.55);
+  --border:       rgba(255,255,255,0.08);
+  --card-bg:      rgba(255,255,255,0.04);
+}
+
+/* ─── Base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--navy);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ─── Typography ────────────────────────────────────────── */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+/* ─── Custom Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(212,98,10,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212,98,10,0.5); }
+
+/* ─── Gradient Text ─────────────────────────────────────── */
+.text-fox-gradient {
+  background: linear-gradient(135deg, var(--fox-light), var(--amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-teal-gradient {
+  background: linear-gradient(135deg, var(--teal), #0096ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Gradient Buttons ──────────────────────────────────── */
+.btn-fox {
+  background: linear-gradient(135deg, var(--fox), var(--fox-light));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(212,98,10,0.35);
+}
+.btn-fox:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,98,10,0.5);
+}
+.btn-fox:active { transform: translateY(0); }
+
+.btn-teal {
+  background: linear-gradient(135deg, var(--teal), #0096ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(0,212,170,0.3);
+}
+.btn-teal:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,170,0.45); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-outline:hover { border-color: rgba(212,98,10,0.5); background: rgba(212,98,10,0.08); }
+
+/* ─── Cards ─────────────────────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+.card:hover {
+  border-color: rgba(212,98,10,0.25);
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* ─── Status Dots ────────────────────────────────────────── */
+.dot-pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+.dot-fox    { background: var(--fox); }
+.dot-red    { background: #e05050; }
+.dot-olive  { background: #a0a040; }
+.dot-amber  { background: var(--amber); }
+.dot-teal   { background: var(--teal); }
+
+/* ─── Glass Pill ─────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ─── Emotion Pills ──────────────────────────────────────── */
+.emotion-curious    { background: rgba(212,98,10,0.15);  border-color: rgba(212,98,10,0.3);  color: var(--fox-light); }
+.emotion-empathetic { background: rgba(0,150,255,0.15);  border-color: rgba(0,150,255,0.3);  color: #60b0ff; }
+.emotion-joyful     { background: rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.3); color: var(--amber); }
+.emotion-supportive { background: rgba(220,80,80,0.15);  border-color: rgba(220,80,80,0.3);  color: #f08080; }
+
+/* ─── Progress Bar ───────────────────────────────────────── */
+.progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--fox));
+  transition: width 0.4s ease;
+}
+
+/* ─── Teleprompter Words ─────────────────────────────────── */
+.word-future  { color: rgba(240,236,232,0.4); }
+.word-current { color: var(--cream); text-decoration: underline; text-decoration-color: var(--fox); text-underline-offset: 3px; }
+.word-spoken  { color: var(--fox-light); }
+
+/* ─── Wave Bars ──────────────────────────────────────────── */
+.wave-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--fox), var(--fox-light));
+  transform-origin: bottom;
+}
+
+/* ─── Ripple Rings ───────────────────────────────────────── */
+.ripple-ring {
+  position: absolute;
+  border: 1.5px solid rgba(212,98,10,0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ─── Input Fields ───────────────────────────────────────── */
+.input-field {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus { border-color: rgba(0,212,170,0.5); }
+.input-field::placeholder { color: var(--text-muted); }
+
+/* ─── Achievement Rarity Badges ─────────────────────────── */
+.rarity-common    { background: rgba(160,160,160,0.15); color: #c0c0c0; border: 1px solid rgba(160,160,160,0.3); }
+.rarity-rare      { background: rgba(0,150,255,0.15);  color: #60b0ff; border: 1px solid rgba(0,150,255,0.3); }
+.rarity-epic      { background: rgba(150,60,255,0.15); color: #c090ff; border: 1px solid rgba(150,60,255,0.3); }
+.rarity-legendary { background: rgba(255,166,0,0.15);  color: var(--amber); border: 1px solid rgba(255,166,0,0.3); }
+
+/* ─── Page Load Animation ─────────────────────────────────  */
+.animate-in {
+  animation: slideUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+.animate-in-delay-1 { animation-delay: 0.1s; }
+.animate-in-delay-2 { animation-delay: 0.2s; }
+.animate-in-delay-3 { animation-delay: 0.3s; }
+.animate-in-delay-4 { animation-delay: 0.4s; }
+
+/* ─── Aurora Gradients ───────────────────────────────────── */
+.aurora-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-1 {
+  position: absolute;
+  width: 120%; height: 300px;
+  top: -50px; left: -10%;
+  background: linear-gradient(135deg, rgba(0,212,170,0.12) 0%, rgba(0,150,255,0.08) 50%, transparent 100%);
+  border-radius: 50%;
+  animation: aurora1 12s ease-in-out infinite;
+}
+.aurora-2 {
+  position: absolute;
+  width: 100%; height: 250px;
+  top: 30px; left: 0;
+  background: linear-gradient(225deg, rgba(212,98,10,0.1) 0%, rgba(245,166,35,0.06) 50%, transparent 100%);
+  border-radius: 50%;
+  animation: aurora2 15s ease-in-out infinite;
+}
+
+/* ─── Tree Silhouettes ───────────────────────────────────── */
+.tree-silhouette {
+  position: absolute;
+  bottom: 0;
+  opacity: 0.12;
+  pointer-events: none;
+}
